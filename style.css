@@ -1,0 +1,541 @@
+:root {
+    --primary: #ff0000;
+    --primary-dark: #cc0000;
+    --bg-dark: #0a0a0a;
+    --bg-light: #1a1a1a;
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header & Nav */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+.cta-btn {
+    background: var(--primary);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.cta-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 100px 20px;
+    background: radial-gradient(circle at center, #300000 0%, #0a0a0a 100%);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: fadeIn 1s ease-out;
+}
+
+.pre-title {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: clamp(5rem, 15vw, 12rem);
+    line-height: 0.8;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.hero-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-item p {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.count-box {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 100px;
+}
+
+.count-box span {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.count-box label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-gray);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* Lineup Section */
+.lineup {
+    padding: 100px 0;
+    background: var(--bg-light);
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--primary);
+    margin: 10px auto;
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.artist-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    transition: var(--transition);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.artist-card.featured {
+    grid-column: span 2;
+    height: 300px;
+    background: linear-gradient(45deg, rgba(255,0,0,0.2), rgba(0,0,0,0.5));
+}
+
+.artist-card h3 {
+    font-size: 1.8rem;
+}
+
+.artist-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.artist-card:hover h3 {
+    color: var(--primary);
+}
+
+.extra-performances {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.extra-box {
+    text-align: center;
+    padding: 30px;
+    background: var(--bg-dark);
+    border-left: 4px solid var(--primary);
+    border-radius: 5px;
+    min-width: 300px;
+}
+
+.extra-box h4 {
+    color: var(--text-gray);
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.extra-box p {
+    font-family: 'Bebas Neue';
+    font-size: 2.5rem;
+}
+
+.comperes {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-gray);
+}
+
+.comperes span {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Tickets Section */
+.tickets {
+    padding: 100px 0;
+    background: var(--bg-dark);
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.ticket-card {
+    background: var(--bg-light);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+    position: relative;
+}
+
+.ticket-card:hover {
+    transform: scale(1.03);
+    border-color: var(--primary);
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--primary);
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.price span {
+    font-size: 1rem;
+    margin-left: 5px;
+}
+
+.ticket-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.ticket-card p {
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.extra-price {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.ticket-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.ticket-btn:hover {
+    background: var(--primary);
+}
+
+.ticket-card.student {
+    background: linear-gradient(135deg, #1a1a1a 0%, #300000 100%);
+}
+
+.physical-outlets {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.outlet-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.outlet-list span {
+    padding: 8px 20px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    font-size: 0.8rem;
+}
+
+/* Venue Section */
+.venue {
+    padding: 100px 0;
+    background: var(--bg-light);
+}
+
+.location-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--bg-dark);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.map-placeholder {
+    height: 400px;
+    background: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 4px solid var(--primary);
+}
+
+.map-placeholder p {
+    font-family: 'Bebas Neue';
+    font-size: 3rem;
+}
+
+.location-details {
+    padding: 40px;
+}
+
+.location-details h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary);
+}
+
+/* Footer */
+footer {
+    padding: 60px 0;
+    background: #000;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .artist-card.featured { grid-column: span 1; }
+    .location-card { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+}
+
+@media (max-width: 768px) {
+    .hero-details { gap: 20px; }
+    .main-title { font-size: 5rem; }
+    .section-title { font-size: 2.5rem; }
+}
